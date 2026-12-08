@@ -1,0 +1,14 @@
+# Запуск: mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+# Пароль не храните в репозитории — задайте переменной окружения DB_PASSWORD.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/vniim}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:vniim}
+    password: ${DB_PASSWORD:vniim}
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate

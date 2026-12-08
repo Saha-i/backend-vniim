@@ -1,0 +1,8 @@
+{
+  "output": "backend-estimate.docx",
+  "source": "backend-estimate.build.cjs",
+  "skill": "word",
+  "assets": [],
+  "build": "multitool-node backend-estimate.build.cjs",
+  "verify": "multitool-node --skill word verify.cjs backend-estimate.docx"
+}

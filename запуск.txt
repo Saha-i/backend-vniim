@@ -1,0 +1,9 @@
+запуск
+
+cd "C:\Users\Александра\OneDrive\Desktop\vniim-bac"
+mvn spring-boot:run
+
+
+ссылки
+http://localhost:8080/customer/ - заказщик 
+http://127.0.0.1:8080/staff/ - сотрудник
