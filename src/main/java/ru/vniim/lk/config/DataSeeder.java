@@ -25,13 +25,15 @@ public class DataSeeder implements ApplicationRunner {
     public DataSeeder(UserRepository userRepository,
                       PasswordEncoder passwordEncoder,
                       @Value("${app.admin.login:operator}") String adminLogin,
-                      @Value("${app.admin.password:adminIvanov}") String adminPassword) {
+                      @Value("${app.admin.password}") String adminPassword) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.adminLogin = adminLogin;
-        this.adminPassword = adminPassword == null || adminPassword.isBlank()
-                ? "adminIvanov"
-                : adminPassword;
+        if (adminPassword == null || adminPassword.isBlank()) {
+            throw new IllegalStateException(
+                    "Задайте пароль сотрудника переменной окружения APP_ADMIN_PASSWORD");
+        }
+        this.adminPassword = adminPassword;
     }
 
     @Override

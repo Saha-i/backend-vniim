@@ -43,7 +43,7 @@ spring:
 app:
   admin:
     login: ${APP_ADMIN_LOGIN:operator}
-    password: ${APP_ADMIN_PASSWORD:adminIvanov}
+    password: ${APP_ADMIN_PASSWORD}
   cors:
     allowed-origins:
       - http://localhost:3000

@@ -5,8 +5,8 @@
  * Использование:
  *   node tools/import-legacy.mjs poverka-export.json http://localhost:8080
  *
- * Учётные данные сотрудника можно задать переменными окружения:
- *   VNIIM_LOGIN=operator VNIIM_PASSWORD=adminIvanov
+ * Учётные данные сотрудника задаются переменными окружения:
+ *   VNIIM_LOGIN=operator VNIIM_PASSWORD=********
  *
  * Скрипт логинится, получает cookie сессии и отправляет данные в
  * POST /api/admin/legacy-import. Пароли пользователей не переносятся.
@@ -16,7 +16,13 @@ import { readFile } from 'node:fs/promises';
 const file = process.argv[2];
 const baseUrl = (process.argv[3] || process.env.VNIIM_URL || 'http://localhost:8080').replace(/\/+$/, '');
 const login = process.env.VNIIM_LOGIN || 'operator';
-const password = process.env.VNIIM_PASSWORD || 'adminIvanov';
+const password = process.env.VNIIM_PASSWORD;
+
+if (!password) {
+  console.error('Задайте пароль сотрудника переменной окружения VNIIM_PASSWORD.');
+  console.error('  VNIIM_PASSWORD=******** node tools/import-legacy.mjs poverka-export.json');
+  process.exit(2);
+}
 
 if (!file) {
   console.error('Укажите путь к poverka-export.json:');

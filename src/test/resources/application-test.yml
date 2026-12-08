@@ -14,6 +14,9 @@ spring:
     console:
       enabled: false
 app:
+  admin:
+    login: operator
+    password: adminIvanov
   storage:
     dir: ./target/test-uploads
   arshin:
